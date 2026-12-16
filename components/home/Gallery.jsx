@@ -15,12 +15,17 @@ export default function Gallery({ gallery }) {
       {/* Overskrift + pink gradient */}
       <SectionHeading title="Night Club Gallery" />
 
+      <p className="text-center text-sm mb-6 lg:hidden">
+        Tap an image to view it in full size.
+      </p>
+
       <div className="grid grid-cols-1 lg:grid-cols-3">
         {/* Galleribilleder */}
-        {gallery.map((image, index) => (
+        {gallery.slice(0, 7).map((image, index) => (
           <motion.button
             type="button"
             key={image.id}
+            className="cursor-pointer overflow-hidden"
             onClick={() => setSelectedIndex(index)}
             initial={{ opacity: 0, x: -100 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -31,7 +36,7 @@ export default function Gallery({ gallery }) {
             }}
           >
             <Image
-              className="lg:h-full lg:object-cover"
+              className="lg:h-full lg:object-cover transition-transform duration-300 hover:scale-110 hover:brightness-50"
               src={`${process.env.NEXT_PUBLIC_API_URL}${image.asset.url}`}
               alt={image.asset.alt}
               width={image.asset.width}
