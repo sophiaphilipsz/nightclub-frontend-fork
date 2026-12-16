@@ -71,7 +71,7 @@ export default function ContactForm() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full py-3 text-center text-white disabled:opacity-50"
+            className="w-full py-3 text-center text-white disabled:opacity-50 hover:text-pink-500! transition-colors"
           >
             {isSubmitting ? "SENDING..." : "SEND"}
           </button>

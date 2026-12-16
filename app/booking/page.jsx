@@ -1,5 +1,4 @@
 import PageHero from "@/components/shared/PageHero";
-import Image from "next/image";
 import BookingClient from "@/components/Booking/BookingClient";
 
 export default async function BookingPage({ searchParams }) {
