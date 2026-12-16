@@ -1,15 +1,24 @@
 "use client";
 
-import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { toast } from "sonner";
+import { newsletterSchema } from "../../schemas/newsletterSchema";
+import AnimatedButton from "@/components/shared/AnimatedButton";
 
 export default function Newsletter() {
-  const [message, setMessage] = useState("");
+  const {
+    register,
+    reset,
+    handleSubmit: handleFormSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: zodResolver(newsletterSchema),
+  });
 
   /* Håndtering af submit */
-  async function handleSubmit(event) {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const email = formData.get("email");
+  async function handleSubmit(data) {
+    const email = data.email;
 
     try {
       const response = await fetch(
@@ -23,22 +32,23 @@ export default function Newsletter() {
 
       /* Feedback baseret på API'ets svar */
       if (response.ok) {
-        setMessage(
+        toast.success(
           "You're on the list! Stay tuned for the latest nightclub news.",
         );
+        reset();
       } else if (response.status === 409) {
-        setMessage(
+        toast.error(
           "This email address is already subscribed to our newsletter.",
         );
       } else if (response.status === 400) {
-        setMessage("Please enter a valid email address.");
+        toast.error("Please enter a valid email address.");
       } else {
-        setMessage(
+        toast.error(
           "Unable to complete your subscription. Please try again later.",
         );
       }
     } catch {
-      setMessage(
+      toast.error(
         "Unable to connect. Please try again later.",
       );
     }
@@ -60,26 +70,33 @@ export default function Newsletter() {
       {/* Email */}
       <form
         className="flex flex-col items-center gap-5 mt-10 lg:flex-row lg:max-w-3xl lg:mx-auto"
-        onSubmit={handleSubmit}
+        onSubmit={handleFormSubmit(handleSubmit)}
+        noValidate
       >
         <input
           type="email"
+          {...register("email")}
           aria-label="Email address"
-          name="email"
           placeholder="Enter Your Email"
           required
           className="w-full border-b-2 p-3 placeholder:text-(--color-white)"
         />
+        {errors.email && (
+          <p className="text-(--color-pink-500) text-sm">
+            {errors.email.message}
+          </p>
+        )}
         {/* Subscribe */}
-        <button
-          type="submit"
-          className="uppercase border-y-2 py-3 px-8"
-        >
-          Subscribe
-        </button>
+        <AnimatedButton>
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="uppercase py-3 px-8 disabled:opacity-50 hover:text-pink-500! transition-colors"
+          >
+            {isSubmitting ? "Subscribing..." : "Subscribe"}
+          </button>
+        </AnimatedButton>
       </form>
-      {/* Feedback til brugeren*/}
-      <p className="text-(--color-pink-500)">{message}</p>
     </section>
   );
 }
