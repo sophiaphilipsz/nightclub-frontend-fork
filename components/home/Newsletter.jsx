@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { newsletterSchema } from "../../schemas/newsletterSchema";
-import AnimatedButton from "../shared/events/AnimatedButton";
+import AnimatedButton from "@/components/shared/AnimatedButton";
 
 export default function Newsletter() {
   const {
