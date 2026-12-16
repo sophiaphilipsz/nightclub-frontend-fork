@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { createReservation } from "@/app/booking/actions";
 import { z } from "zod";
 import { toast } from "sonner";
-import AnimatedButton from "@/components/shared/events/AnimatedButton";
+import AnimatedButton from "@/components/shared/AnimatedButton";
 
 const reservationSchema = z.object({
   name: z.string().trim().min(2, "Name must be at least 2 characters"),

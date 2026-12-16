@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { contactSchema } from "@/schemas/contactSchema";
 import { createContactMessage } from "@/app/contact/actions";
-import AnimatedButton from "@/components/shared/events/AnimatedButton";
+import AnimatedButton from "@/components/shared/AnimatedButton";
 import { toast } from "sonner";
 
 export default function ContactForm() {
