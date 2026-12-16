@@ -10,6 +10,7 @@ const reservationSchema = z.object({
   table: z.coerce.number().int().min(1),
   date: z.string().min(1),
   eventId: z.number().int().positive(),
+  comment: z.string().trim().optional(),
 });
 
 export async function createReservation(reservation) {

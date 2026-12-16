@@ -14,6 +14,7 @@ const reservationSchema = z.object({
   table: z.coerce.number().int().min(1, "Please select a table"),
   date: z.string().min(1, "Please select an event"),
   eventId: z.number().int().positive(),
+  comment: z.string().trim().optional(),
 });
 
 const BookingForm = ({
@@ -36,6 +37,7 @@ const BookingForm = ({
         email: true,
         guests: true,
         phone: true,
+        comment: true,
       }),
     ),
   });
@@ -175,18 +177,22 @@ const BookingForm = ({
       </div>
 
       <textarea
-        type="text"
-        name="your-comment"
+        {...register("comment")}
         placeholder="Your Comment"
+        aria-label="Your Comment"
+        rows={8}
         className="border p-3 min-h-40 placeholder:text-white md:col-span-2"
       />
+      {errors.comment && (
+        <p className="text-sm text-pink-500">{errors.comment.message}</p>
+      )}
 
       <div className="md:col-span-2 flex justify-end">
         <AnimatedButton className="w-45 mx-auto lg:mr-0 lg:mt-30">
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full py-3 text-white disabled:opacity-50"
+            className="w-full py-3 text-white disabled:opacity-50 hover:text-pink-500! transition-colors"
           >
             {isSubmitting ? "RESERVING..." : "RESERVE"}
           </button>
