@@ -1,11 +1,10 @@
-import EventList from "../../components/shared/events/EventList";
+import EventList from "../../components/events/EventList";
 import PageHero from "../../components/shared/PageHero";
-import Pagination from "../../components/shared/events/Pagination";
+import Pagination from "../../components/events/Pagination";
 
 export default async function EventsPage({ searchParams }) {
     const params = await searchParams;
     const currentPage = Number(params.page) || 1;
-    let events;
     
    
     return (

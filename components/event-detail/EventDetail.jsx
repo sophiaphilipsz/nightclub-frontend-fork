@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import AnimatedButton from "@/components/shared/events/AnimatedButton";
+import AnimatedButton from "@/components/shared/AnimatedButton";
 
 const EventDetail = ({ event }) => {
   return (

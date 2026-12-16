@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { GoArrowLeft } from "react-icons/go";
 import PageHero from "@/components/shared/PageHero";
-import EventDetail from "@/components/shared/event-detail/EventDetail";
-import CommentList from "@/components/shared/event-detail/CommentList";
-import CommentForm from "@/components/shared/event-detail/CommentForm";
+import EventDetail from "@/components/event-detail/EventDetail";
+import CommentList from "@/components/event-detail/CommentList";
+import CommentForm from "@/components/event-detail/CommentForm";
 
 const EventDetailPage = async ({ params }) => {
   return <FetchEvent params={params} />;
@@ -12,11 +12,27 @@ const EventDetailPage = async ({ params }) => {
 async function FetchEvent({ params }) {
   const { slug } = await params;
 
+let event;
+
+try {
   const response = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}/events/${slug}`,
+    `${process.env.NEXT_PUBLIC_API_URL}/events/${slug}`
   );
 
-  const event = await response.json();
+  if (!response.ok) {
+    throw new Error(`Response status: ${response.status}`);
+  }
+
+  event = await response.json();
+} catch {
+
+  return (
+    <p className="text-center py-20">
+      Unable to load event details. Please try again later.
+    </p>
+  );
+}
+
   return (
     <main>
       <PageHero pageTitle="EVENT DETAIL" />

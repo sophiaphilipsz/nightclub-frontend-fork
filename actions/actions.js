@@ -5,15 +5,11 @@ import { z } from "zod";
 
 // Indsende kommentar med server action
 
-export const postComment = async (previousState, formData) => {
-  const eventId = formData.get("eventId");
+export const postComment = async (data) => {
+  const { eventId } = data;
 
   try {
-    const { name, content } = commentZod.parse({
-      name: formData.get("name"),
-      email: formData.get("email"),
-      content: formData.get("content"),
-    });
+    const { name, content } = commentZod.parse(data);
 
     const response = await fetch(
       `${process.env.NEXT_PUBLIC_API_URL}/comments`,
